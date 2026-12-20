@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "build:prod": "vite build",
+    "build": "npm run typecheck && npm run build:prod",
     "deploy": "npm run build && scp -i ~/.ssh/smart-dictionary.pem -r dist/* ubuntu@3.69.224.244:/var/www/smart-dictionary/",
     "lint": "eslint .",
     "preview": "vite preview"
