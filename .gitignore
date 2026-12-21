@@ -17,3 +17,6 @@ coverage/
 # OS and IDE
 .DS_Store
 .idea/
+
+# TypeScript incremental build cache
+*.tsbuildinfo

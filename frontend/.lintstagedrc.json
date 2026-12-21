@@ -1,0 +1,4 @@
+{
+  "*.{ts,tsx}": ["eslint --fix", "prettier --write --ignore-path ../.prettierignore"],
+  "*.{js,json,css,html,md}": "prettier --write --ignore-path ../.prettierignore"
+}
