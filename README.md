@@ -1,4 +1,4 @@
-# Smart Dictionary
+# LearnVocab
 
 A smart personalized dictionary that allows you to learn new vocabulary faster
 

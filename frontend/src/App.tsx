@@ -4,7 +4,7 @@ export default function App() {
   return (
     <Center h="100vh">
       <Stack align="center">
-        <Title>SMART DICTIONARY</Title>
+        <Title>LearnVocab</Title>
       </Stack>
     </Center>
   )
