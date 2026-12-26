@@ -1,0 +1,5 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: learnvocab-backend:${IMAGE_TAG:-latest}
