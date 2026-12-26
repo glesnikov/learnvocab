@@ -33,6 +33,8 @@ jobs:
           filters: |
             backend:
               - 'backend/**'
+              - 'compose.yaml'
+              - 'compose.production.yaml'
               - '.github/workflows/backend.yml'
 
   check:
@@ -101,3 +103,43 @@ jobs:
 
       - name: Push backend Docker image
         run: docker push ghcr.io/glesnikov/learnvocab-backend:${{ github.sha }}
+  deploy:
+    name: Deploy backend
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: production
+
+    concurrency:
+      group: backend-production
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy to Lightsail
+        env:
+          DEPLOY_KEY: ${{ secrets.BACKEND_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          ssh -T \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            -i ~/.ssh/deploy_key \
+            learnvocab-deploy@"$DEPLOY_HOST" \
+            "$GITHUB_SHA"
+
+      - name: Verify production deployment
+        run: |
+          curl --fail --silent --show-error \
+            --retry 10 \
+            --retry-delay 3 \
+            --retry-all-errors \
+            --max-time 10 \
+            https://learnvocab.app/api
