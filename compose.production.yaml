@@ -1,3 +1,6 @@
 services:
   backend:
     image: ghcr.io/glesnikov/learnvocab-backend:${IMAGE_TAG:?IMAGE_TAG is required}
+
+  migrate:
+    image: ghcr.io/glesnikov/learnvocab-backend:${IMAGE_TAG:?IMAGE_TAG is required}
