@@ -3,3 +3,11 @@ services:
     build:
       context: ./backend
     image: learnvocab-backend:${IMAGE_TAG:-latest}
+
+  postgres:
+    ports:
+      - '127.0.0.1:5432:5432'
+
+  migrate:
+    image: learnvocab-backend:${IMAGE_TAG:-latest}
+    pull_policy: never
