@@ -71,17 +71,33 @@ jobs:
       - name: Run end-to-end tests
         run: npm run test:e2e
 
-      - name: Build backend
-        run: npm run build
+      - name: Build backend Docker image
+        if: github.event_name == 'pull_request'
+        run: docker build .
+  publish:
+    name: Publish backend image
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
 
-      - name: Upload backend build
-        if: github.event_name == 'push'
-        uses: actions/upload-artifact@v7
-        with:
-          name: backend-dist
-          path: |
-            backend/dist/
-            backend/package.json
-            backend/package-lock.json
-          retention-days: 7
-          if-no-files-found: error
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Log in to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            --username "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Build backend Docker image
+        run: docker build -t ghcr.io/glesnikov/learnvocab-backend:${{ github.sha }} ./backend
+
+      - name: Push backend Docker image
+        run: docker push ghcr.io/glesnikov/learnvocab-backend:${{ github.sha }}

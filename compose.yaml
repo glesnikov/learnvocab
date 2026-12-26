@@ -1,0 +1,8 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: learnvocab-backend:${IMAGE_TAG:-latest}
+    ports:
+      - '127.0.0.1:3000:3000'
+    restart: unless-stopped
