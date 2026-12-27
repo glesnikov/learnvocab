@@ -1,5 +1,7 @@
 services:
   backend:
+    environment:
+      COOKIE_SECURE: 'false'
     build:
       context: ./backend
     image: learnvocab-backend:${IMAGE_TAG:-latest}
